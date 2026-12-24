@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Une page web. 75 $. En ligne sous 48 h.</title>
-  <meta name="description" content="Une page web pour votre activité : votre texte, vos coordonnées, un bouton pour vous joindre. 75 $ une fois, hébergement compris, livrée sous 48 h.">
+  <title>Votre page, tenue à jour. 25 $ par mois.</title>
+  <meta name="description" content="Une page web pour votre activité, mise à jour chaque mois. 25 $ par mois. Le premier mois commence sous 48 h.">
   <style>
     :root {
       --ink: #1c1915;
@@ -123,11 +123,11 @@
       <a href="#commander">Commander</a>
     </header>
 
-    <h1>Une page web pour votre activité.</h1>
-    <p class="lead">Votre texte, vos coordonnées, et un bouton pour vous écrire ou vous appeler. La page fonctionne sur le téléphone. L’adresse en ligne est incluse.</p>
+    <h1>Une page pour votre activité, tenue à jour chaque mois.</h1>
+    <p class="lead">Votre texte, vos coordonnées, et un bouton pour vous joindre. Chaque mois, vous pouvez changer le texte, le téléphone ou les heures. La page reste en ligne tant que le mois est payé.</p>
     <div class="price-row">
-      <a class="btn" href="#commander">Commander pour 75 $</a>
-      <span class="meta">Une fois. Livrée sous 48 h après le texte et le virement.</span>
+      <a class="btn" href="#commander">Commencer pour 25 $ / mois</a>
+      <span class="meta">Le premier mois est en ligne sous 48 h après le texte et le virement.</span>
     </div>
 
     <h2>Ce que vous recevez</h2>
@@ -141,8 +141,8 @@
         <p>La page est publiée sur une adresse gratuite, que vous pouvez envoyer à vos clients.</p>
       </article>
       <article class="item">
-        <strong>Une correction</strong>
-        <p>Après la livraison, un aller-retour est inclus pour ajuster le texte ou le téléphone.</p>
+        <strong>Un changement par mois</strong>
+        <p>Texte, téléphone, heures ou quartier. Le mois suivant recommence avec un nouveau changement.</p>
       </article>
     </div>
 
@@ -167,12 +167,12 @@
         <p>Le nom de l’activité, le texte, la ville, le téléphone ou le courriel à afficher.</p>
       </article>
       <article class="step">
-        <strong>2. Vous envoyez 75 $ par Interac</strong>
-        <p>À nadaabbassi.0012@gmail.com. Dans le message : le nom de l’activité.</p>
+        <strong>2. Vous envoyez 25 $ par Interac</strong>
+        <p>À nadaabbassi.0012@gmail.com, au début de chaque mois. Dans le message : le nom de l’activité.</p>
       </article>
       <article class="step">
-        <strong>3. La page est mise en ligne</strong>
-        <p>Sous 48 h après le texte et la réception du virement. Vous recevez l’adresse.</p>
+        <strong>3. La page reste à jour</strong>
+        <p>Le premier mois est en ligne sous 48 h. Ensuite, chaque virement ouvre un changement pour le mois.</p>
       </article>
     </div>
 
@@ -191,11 +191,11 @@
         <textarea name="texte" required placeholder="Ce que vous faites, pour qui, et comment vous joindre."></textarea>
       </label>
       <button class="btn" type="submit">Envoyer la demande</button>
-      <p class="fine">Le bouton ouvre un courriel prêt à envoyer à nadaabbassi.0012@gmail.com. Le travail commence quand le texte et le virement Interac de 75 $ sont arrivés.</p>
+      <p class="fine">Le bouton ouvre un courriel prêt à envoyer à nadaabbassi.0012@gmail.com. Le mois commence quand le texte et le virement Interac de 25 $ sont arrivés.</p>
     </form>
 
     <footer>
-      <p>75 $ une fois. L’hébergement de la page livrée est compris. Aucun abonnement.</p>
+      <p>25 $ par mois. L’hébergement est compris. Le mois s’arrête si le virement n’arrive pas.</p>
     </footer>
   </div>
   <script>
@@ -210,7 +210,7 @@
         "Texte :",
         data.get("texte"),
         "",
-        "Je vais envoyer 75 $ par Interac à nadaabbassi.0012@gmail.com."
+        "Je commence par un virement Interac de 25 $ à nadaabbassi.0012@gmail.com, puis 25 $ au début de chaque mois."
       ].join("\n");
       window.location.href = "mailto:nadaabbassi.0012@gmail.com?subject=" + encodeURIComponent("Commande de page — " + data.get("activite")) + "&body=" + encodeURIComponent(body);
     });
