@@ -211,6 +211,16 @@ input, textarea {
   .top { align-items: start; }
   .pair, .line { grid-template-columns: 1fr; }
   .sheet { min-height: 0; }
+  .sheet header { flex-wrap: wrap; }
+  .sheet table { min-width: 0; }
+  .sheet thead { display: none; }
+  .sheet tr { display: grid; grid-template-columns: 1fr auto; gap: 0.1rem 0.7rem; padding: 0.45rem 0; border-bottom: 1px solid var(--line); }
+  .sheet td { border: 0; padding: 0; text-align: left; }
+  .sheet td:first-child { grid-column: 1 / -1; font-weight: 600; }
+  .sheet td:nth-child(2), .sheet td:nth-child(3) { color: var(--muted); font-size: 0.85rem; }
+  .sheet td:nth-child(2)::before { content: "Qté "; }
+  .sheet td:nth-child(3)::before { content: "Prix "; }
+  .sheet td:nth-child(4) { text-align: right; font-weight: 600; }
 }
 
 @media print {
@@ -218,4 +228,9 @@ input, textarea {
   .no-print { display: none !important; }
   .layout { display: block; width: auto; margin: 0; }
   .sheet { border: 0; box-shadow: none; padding: 0; }
+  .sheet thead { display: table-header-group; }
+  .sheet tr { display: table-row; padding: 0; border: 0; }
+  .sheet td { display: table-cell; border-bottom: 1px solid var(--line); padding: 0.55rem 0; }
+  .sheet td:nth-child(n+2) { text-align: right; }
+  .sheet td:nth-child(2)::before, .sheet td:nth-child(3)::before { content: none; }
 }
