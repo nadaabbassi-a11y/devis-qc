@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Devis QC — devis avec TPS et TVQ</title>
   <meta name="description" content="Créez un devis au Québec avec TPS et TVQ, puis imprimez-le ou envoyez le lien. Version à votre nom : 15 $ par mois.">
-  <link rel="stylesheet" href="app.css?v=5">
+  <link rel="stylesheet" href="app.css?v=6">
 </head>
 <body>
   <header class="top no-print">
@@ -70,15 +70,26 @@
 
   <section class="offer no-print" id="offre">
     <h2>Votre version, à votre nom</h2>
-    <p>L’outil ci-dessus est utilisable tout de suite. Pour 15 $ par mois, je publie une page à votre nom : vos coordonnées déjà remplies, vos couleurs, et un lien que vous envoyez à vos clients.</p>
-    <ol>
-      <li>Écrivez à <a href="mailto:nadaabbassi.0012@gmail.com?subject=Devis%20QC%20%E2%80%94%20version%20%C3%A0%20mon%20nom">nadaabbassi.0012@gmail.com</a> avec le nom de l’entreprise, le téléphone et l’adresse.</li>
-      <li>Envoyez 15 $ par Interac à la même adresse. Dans le message : le nom de l’entreprise.</li>
-      <li>La page est en ligne sous 48 h après le texte et le virement. Chaque mois suivant, 15 $ la gardent en ligne.</li>
-    </ol>
-    <p class="fine">Les taux affichés sont ceux de Revenu Québec : TPS 5 % et TVQ 9,975 %, toutes deux calculées sur le prix avant taxes. Vérifiez vos numéros de taxes avant d’envoyer un devis.</p>
+    <p>L’outil ci-dessus est utilisable tout de suite. Pour 15 $ par mois, la page est publiée à votre nom, avec vos coordonnées déjà remplies. Le formulaire envoie la commande tout seul.</p>
+    <form class="order" action="https://formsubmit.co/nadaabbassi.0012@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="Commande Devis QC">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_next" value="https://nadaabbassi-a11y.github.io/devis-qc/merci.html">
+      <input type="hidden" name="_autoresponse" value="Commande reçue. Envoyez 15 $ par Interac à nadaabbassi.0012@gmail.com. Dans le message, indiquez le nom de votre entreprise. La page est publiée après réception du virement.">
+      <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off">
+      <label>Nom de l’entreprise <input name="entreprise" required></label>
+      <label>Téléphone <input name="telephone" required></label>
+      <label>Courriel <input name="courriel" type="email" required></label>
+      <label>Adresse <input name="adresse" required></label>
+      <div class="pair">
+        <label>N° TPS <input name="tps"></label>
+        <label>N° TVQ <input name="tvq"></label>
+      </div>
+      <button class="primary" type="submit">Commander pour 15 $ / mois</button>
+    </form>
+    <p class="fine">Après la commande, le paiement se fait par Interac à nadaabbassi.0012@gmail.com. Les taux affichés sont ceux de Revenu Québec : TPS 5 % et TVQ 9,975 %, calculées sur le prix avant taxes.</p>
   </section>
 
-  <script src="app.js?v=3"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>

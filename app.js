@@ -1,6 +1,7 @@
 const TPS = 0.05;
 const TVQ = 0.09975;
-const STORAGE_KEY = "devis-qc-draft";
+const clientConfig = window.DEVIS_CONFIG || null;
+const STORAGE_KEY = clientConfig ? `devis-qc-${clientConfig.slug}` : "devis-qc-draft";
 
 const form = document.getElementById("form");
 const linesEl = document.getElementById("lines");
@@ -261,13 +262,43 @@ function loadFromHash() {
 
 window.addEventListener("hashchange", loadFromHash);
 
+function applyClientConfig() {
+  if (!clientConfig) return;
+  const offer = document.getElementById("offre");
+  if (offer) offer.hidden = true;
+  const brand = document.querySelector(".brand");
+  if (brand) brand.textContent = clientConfig.company || "Devis";
+  document.title = `${clientConfig.company || "Devis"} — devis`;
+}
+
 function boot() {
   const date = todayISO();
   form.date.value = date;
   form.validUntil.value = addDays(date, 30);
   form.number.value = "D-1001";
+  applyClientConfig();
 
   if (loadFromHash()) return;
+
+  if (clientConfig && !localStorage.getItem(STORAGE_KEY)) {
+    fillForm({
+      company: clientConfig.company || "",
+      phone: clientConfig.phone || "",
+      email: clientConfig.email || "",
+      address: clientConfig.address || "",
+      tpsNumber: clientConfig.tpsNumber || "",
+      tvqNumber: clientConfig.tvqNumber || "",
+      client: "",
+      clientAddress: "",
+      number: "D-1001",
+      date,
+      validUntil: addDays(date, 30),
+      notes: "Devis valide 30 jours. Acompte de 30 % à la signature.",
+      taxable: true,
+      lines: [{ description: "", qty: 1, price: "" }],
+    });
+    return;
+  }
 
   const saved = localStorage.getItem(STORAGE_KEY);
   if (saved) {
