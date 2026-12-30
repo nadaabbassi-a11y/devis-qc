@@ -247,21 +247,27 @@ document.getElementById("share").addEventListener("click", async () => {
   }
 });
 
+function loadFromHash() {
+  if (location.hash.length <= 1) return false;
+  try {
+    fillForm(decodeQuote(location.hash.slice(1)));
+    setStatus("Devis ouvert depuis le lien.");
+    return true;
+  } catch {
+    setStatus("Ce lien de devis est illisible.");
+    return false;
+  }
+}
+
+window.addEventListener("hashchange", loadFromHash);
+
 function boot() {
   const date = todayISO();
   form.date.value = date;
   form.validUntil.value = addDays(date, 30);
   form.number.value = "D-1001";
 
-  if (location.hash.length > 1) {
-    try {
-      fillForm(decodeQuote(location.hash.slice(1)));
-      setStatus("Devis ouvert depuis le lien.");
-      return;
-    } catch {
-      setStatus("Ce lien de devis est illisible.");
-    }
-  }
+  if (loadFromHash()) return;
 
   const saved = localStorage.getItem(STORAGE_KEY);
   if (saved) {
