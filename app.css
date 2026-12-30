@@ -207,7 +207,8 @@ input, textarea {
 .status { min-height: 1.2em; }
 
 @media (max-width: 860px) {
-  .top, .layout { display: grid; }
+  .top, .layout { display: grid; grid-template-columns: 1fr; }
+  .top { align-items: start; }
   .pair, .line { grid-template-columns: 1fr; }
   .sheet { min-height: 0; }
 }
