@@ -1,0 +1,220 @@
+:root {
+  --ink: #14201c;
+  --muted: #5d6b66;
+  --bg: #e7ece8;
+  --panel: #f7faf8;
+  --line: #cfd8d3;
+  --green: #0f6b4c;
+  --green-dark: #0a4d37;
+  --paper: #fff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top left, #f4f7f5, transparent 32rem),
+    var(--bg);
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+h1, h2, p { margin: 0; }
+
+.top, .layout, .offer {
+  width: min(1120px, calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: end;
+  padding: 1.5rem 0 1rem;
+}
+
+.brand {
+  color: var(--green);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  max-width: 16ch;
+}
+
+.top-actions, .form-actions, .section-head {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.section-head { justify-content: space-between; }
+
+button, .primary, .ghost {
+  font: inherit;
+  border-radius: 999px;
+  padding: 0.7rem 1rem;
+  cursor: pointer;
+}
+
+.primary {
+  background: var(--green);
+  color: white;
+  border: 0;
+}
+
+.primary:hover { background: var(--green-dark); }
+
+.ghost {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(280px, 380px) 1fr;
+  gap: 1rem;
+  align-items: start;
+  padding-bottom: 1.5rem;
+}
+
+.panel, .sheet, .offer {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 1.1rem;
+}
+
+.panel { padding: 1rem; display: grid; gap: 1rem; }
+
+.panel section { display: grid; gap: 0.55rem; }
+
+h2 { font-size: 1rem; }
+
+label { display: grid; gap: 0.25rem; font-size: 0.82rem; color: var(--muted); }
+
+input, textarea {
+  width: 100%;
+  font: inherit;
+  color: var(--ink);
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 0.65rem;
+  padding: 0.6rem 0.7rem;
+}
+
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--ink);
+}
+
+.check input { width: auto; }
+
+.line {
+  display: grid;
+  grid-template-columns: 1fr 4.2rem 5.5rem auto;
+  gap: 0.35rem;
+  align-items: end;
+}
+
+.line button {
+  padding: 0.55rem 0.65rem;
+  border-radius: 0.65rem;
+}
+
+.sheet {
+  background: var(--paper);
+  padding: 1.6rem;
+  min-height: 36rem;
+  box-shadow: 0 18px 40px rgba(20, 32, 28, 0.06);
+}
+
+.sheet header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 0.8rem;
+  margin-bottom: 1rem;
+}
+
+.sheet h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.8rem;
+  font-weight: 500;
+}
+
+.muted { color: var(--muted); }
+
+.sheet table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+}
+
+.sheet th, .sheet td {
+  text-align: left;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.sheet th:nth-child(n+2), .sheet td:nth-child(n+2) { text-align: right; }
+
+.totals {
+  margin-left: auto;
+  width: min(100%, 16rem);
+  display: grid;
+  gap: 0.3rem;
+}
+
+.totals div { display: flex; justify-content: space-between; gap: 1rem; }
+
+.totals .grand {
+  border-top: 2px solid var(--ink);
+  padding-top: 0.4rem;
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+.offer {
+  margin-bottom: 2.5rem;
+  padding: 1.2rem 1.3rem 1.4rem;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.offer ol { margin: 0; padding-left: 1.2rem; }
+
+.fine, .status { color: var(--muted); font-size: 0.88rem; }
+
+.status { min-height: 1.2em; }
+
+@media (max-width: 860px) {
+  .top, .layout { display: grid; }
+  .pair, .line { grid-template-columns: 1fr; }
+  .sheet { min-height: 0; }
+}
+
+@media print {
+  body { background: white; }
+  .no-print { display: none !important; }
+  .layout { display: block; width: auto; margin: 0; }
+  .sheet { border: 0; box-shadow: none; padding: 0; }
+}

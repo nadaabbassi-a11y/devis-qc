@@ -3,217 +3,82 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Votre page, tenue à jour. 25 $ par mois.</title>
-  <meta name="description" content="Une page web pour votre activité, mise à jour chaque mois. 25 $ par mois. Le premier mois commence sous 48 h.">
-  <style>
-    :root {
-      --ink: #1c1915;
-      --muted: #5c564c;
-      --paper: #f3eee6;
-      --card: #fffaf3;
-      --line: #ddd4c6;
-      --copper: #8d4328;
-      --copper-dark: #6e3018;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      color: var(--ink);
-      background: var(--paper);
-      font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-      font-size: 1.125rem;
-      line-height: 1.5;
-    }
-    a { color: var(--copper-dark); }
-    .wrap { max-width: 44rem; margin: 0 auto; padding: 1.25rem 1.25rem 4rem; }
-    header {
-      display: flex;
-      justify-content: space-between;
-      gap: 1rem;
-      align-items: baseline;
-      padding: 0.5rem 0 1.5rem;
-      font-family: "Avenir Next", "Segoe UI", sans-serif;
-      font-size: 0.78rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-    header a { text-decoration: none; }
-    h1 {
-      font-size: clamp(2.4rem, 7vw, 4.2rem);
-      line-height: 0.95;
-      font-weight: 500;
-      letter-spacing: -0.03em;
-      margin: 0 0 1rem;
-    }
-    .lead { font-size: 1.25rem; max-width: 36rem; margin: 0 0 1.5rem; }
-    .price-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      align-items: center;
-      margin-bottom: 2.5rem;
-    }
-    .btn {
-      display: inline-block;
-      background: var(--ink);
-      color: var(--paper);
-      text-decoration: none;
-      font-family: "Avenir Next", "Segoe UI", sans-serif;
-      font-size: 0.95rem;
-      padding: 0.85rem 1.1rem;
-      border-radius: 999px;
-      border: 0;
-      cursor: pointer;
-    }
-    .btn:hover { background: var(--copper-dark); }
-    .meta { color: var(--muted); font-family: "Avenir Next", "Segoe UI", sans-serif; font-size: 0.92rem; }
-    h2 { font-size: 1.7rem; font-weight: 500; margin: 2.5rem 0 0.8rem; }
-    .grid { display: grid; gap: 0.75rem; }
-    .item, .example, form, .step {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 1rem;
-      padding: 1rem 1.1rem;
-    }
-    .item strong, .step strong { display: block; font-size: 1.05rem; }
-    .item p, .step p { margin: 0.25rem 0 0; color: var(--muted); }
-    .example { padding: 0; overflow: hidden; }
-    .example-bar {
-      display: flex;
-      justify-content: space-between;
-      gap: 1rem;
-      padding: 0.7rem 1rem;
-      background: #ebe4d8;
-      font-family: "Avenir Next", "Segoe UI", sans-serif;
-      font-size: 0.75rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-    .mock { padding: 1.3rem 1.2rem 1.4rem; }
-    .mock small { font-family: "Avenir Next", "Segoe UI", sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: var(--copper); }
-    .mock h3 { margin: 0.3rem 0; font-size: 2rem; font-weight: 500; }
-    .mock p { margin: 0 0 0.8rem; }
-    .steps { display: grid; gap: 0.75rem; }
-    form { display: grid; gap: 0.7rem; }
-    label { display: grid; gap: 0.3rem; font-family: "Avenir Next", "Segoe UI", sans-serif; font-size: 0.85rem; }
-    input, textarea {
-      width: 100%;
-      font: inherit;
-      color: inherit;
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: 0.7rem;
-      padding: 0.7rem 0.8rem;
-    }
-    textarea { min-height: 8rem; resize: vertical; }
-    .fine {
-      color: var(--muted);
-      font-family: "Avenir Next", "Segoe UI", sans-serif;
-      font-size: 0.88rem;
-    }
-    footer { margin-top: 2rem; color: var(--muted); font-family: "Avenir Next", "Segoe UI", sans-serif; font-size: 0.82rem; }
-  </style>
+  <title>Devis QC — devis avec TPS et TVQ</title>
+  <meta name="description" content="Créez un devis au Québec avec TPS et TVQ, puis imprimez-le ou envoyez le lien. Version à votre nom : 15 $ par mois.">
+  <link rel="stylesheet" href="app.css">
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <span>Nada</span>
-      <a href="#commander">Commander</a>
-    </header>
-
-    <h1>Une page pour votre activité, tenue à jour chaque mois.</h1>
-    <p class="lead">Votre texte, vos coordonnées, et un bouton pour vous joindre. Chaque mois, vous pouvez changer le texte, le téléphone ou les heures. La page reste en ligne tant que le mois est payé.</p>
-    <div class="price-row">
-      <a class="btn" href="#commander">Commencer pour 25 $ / mois</a>
-      <span class="meta">Le premier mois est en ligne sous 48 h après le texte et le virement.</span>
+  <header class="top no-print">
+    <div>
+      <p class="brand">Devis QC</p>
+      <h1>Un devis propre, avec les taxes du Québec.</h1>
     </div>
-
-    <h2>Ce que vous recevez</h2>
-    <div class="grid">
-      <article class="item">
-        <strong>Une page</strong>
-        <p>Un titre, un court texte, vos heures ou votre quartier, et un moyen de vous joindre.</p>
-      </article>
-      <article class="item">
-        <strong>Une adresse en ligne</strong>
-        <p>La page est publiée sur une adresse gratuite, que vous pouvez envoyer à vos clients.</p>
-      </article>
-      <article class="item">
-        <strong>Un changement par mois</strong>
-        <p>Texte, téléphone, heures ou quartier. Le mois suivant recommence avec un nouveau changement.</p>
-      </article>
+    <div class="top-actions">
+      <button type="button" class="ghost" id="load-sample">Voir un exemple</button>
+      <button type="button" class="primary" id="print">Imprimer ou PDF</button>
     </div>
+  </header>
 
-    <h2>À quoi ça ressemble</h2>
-    <article class="example">
-      <div class="example-bar">
-        <span>Exemple</span>
-        <span>Atelier fictif</span>
+  <main class="layout">
+    <form class="panel no-print" id="form" autocomplete="on">
+      <section>
+        <h2>Votre entreprise</h2>
+        <label>Nom <input name="company" required></label>
+        <label>Téléphone <input name="phone"></label>
+        <label>Courriel <input name="email" type="email"></label>
+        <label>Adresse <input name="address"></label>
+        <div class="pair">
+          <label>N° TPS <input name="tpsNumber" placeholder="123456789 RT0001"></label>
+          <label>N° TVQ <input name="tvqNumber" placeholder="1234567890 TQ0001"></label>
+        </div>
+      </section>
+
+      <section>
+        <h2>Client et devis</h2>
+        <label>Client <input name="client" required></label>
+        <label>Adresse du client <input name="clientAddress"></label>
+        <div class="pair">
+          <label>N° de devis <input name="number"></label>
+          <label>Date <input name="date" type="date"></label>
+        </div>
+        <label>Valide jusqu’au <input name="validUntil" type="date"></label>
+      </section>
+
+      <section>
+        <div class="section-head">
+          <h2>Travaux</h2>
+          <button type="button" class="ghost" id="add-line">Ajouter une ligne</button>
+        </div>
+        <div id="lines"></div>
+        <label class="check"><input name="taxable" type="checkbox" checked> Ajouter la TPS et la TVQ</label>
+      </section>
+
+      <section>
+        <h2>Note</h2>
+        <label>Conditions <textarea name="notes" rows="3">Devis valide 30 jours. Acompte de 30 % à la signature.</textarea></label>
+      </section>
+
+      <div class="form-actions">
+        <button type="button" class="ghost" id="share">Copier le lien du devis</button>
+        <button type="button" class="primary" id="print-2">Imprimer ou PDF</button>
       </div>
-      <div class="mock">
-        <small>Ébénisterie · Montréal</small>
-        <h3>Atelier Leduc</h3>
-        <p>Réparation de meubles et petites pièces sur mesure. Atelier ouvert sur rendez-vous, Rosemont.</p>
-        <a class="btn" href="#commander">Appeler</a>
-      </div>
-    </article>
-
-    <h2>Comment ça se passe</h2>
-    <div class="steps">
-      <article class="step">
-        <strong>1. Vous envoyez le contenu</strong>
-        <p>Le nom de l’activité, le texte, la ville, le téléphone ou le courriel à afficher.</p>
-      </article>
-      <article class="step">
-        <strong>2. Vous envoyez 25 $ par Interac</strong>
-        <p>À nadaabbassi.0012@gmail.com, au début de chaque mois. Dans le message : le nom de l’activité.</p>
-      </article>
-      <article class="step">
-        <strong>3. La page reste à jour</strong>
-        <p>Le premier mois est en ligne sous 48 h. Ensuite, chaque virement ouvre un changement pour le mois.</p>
-      </article>
-    </div>
-
-    <h2 id="commander">Commander</h2>
-    <form id="order">
-      <label>Nom
-        <input name="nom" required autocomplete="name">
-      </label>
-      <label>Activité et ville
-        <input name="activite" required placeholder="Peinture, Laval">
-      </label>
-      <label>Téléphone ou courriel à afficher
-        <input name="contact" required>
-      </label>
-      <label>Texte de la page
-        <textarea name="texte" required placeholder="Ce que vous faites, pour qui, et comment vous joindre."></textarea>
-      </label>
-      <button class="btn" type="submit">Envoyer la demande</button>
-      <p class="fine">Le bouton ouvre un courriel prêt à envoyer à nadaabbassi.0012@gmail.com. Le mois commence quand le texte et le virement Interac de 25 $ sont arrivés.</p>
+      <p class="status" id="status" role="status"></p>
     </form>
 
-    <footer>
-      <p>25 $ par mois. L’hébergement est compris. Le mois s’arrête si le virement n’arrive pas.</p>
-    </footer>
-  </div>
-  <script>
-    document.getElementById("order").addEventListener("submit", function (event) {
-      event.preventDefault();
-      var data = new FormData(event.target);
-      var body = [
-        "Nom : " + data.get("nom"),
-        "Activité : " + data.get("activite"),
-        "Contact à afficher : " + data.get("contact"),
-        "",
-        "Texte :",
-        data.get("texte"),
-        "",
-        "Je commence par un virement Interac de 25 $ à nadaabbassi.0012@gmail.com, puis 25 $ au début de chaque mois."
-      ].join("\n");
-      window.location.href = "mailto:nadaabbassi.0012@gmail.com?subject=" + encodeURIComponent("Commande de page — " + data.get("activite")) + "&body=" + encodeURIComponent(body);
-    });
-  </script>
+    <article class="sheet" id="sheet" aria-live="polite"></article>
+  </main>
+
+  <section class="offer no-print" id="offre">
+    <h2>Votre version, à votre nom</h2>
+    <p>L’outil ci-dessus est utilisable tout de suite. Pour 15 $ par mois, je publie une page à votre nom : vos coordonnées déjà remplies, vos couleurs, et un lien que vous envoyez à vos clients.</p>
+    <ol>
+      <li>Écrivez à <a href="mailto:nadaabbassi.0012@gmail.com?subject=Devis%20QC%20%E2%80%94%20version%20%C3%A0%20mon%20nom">nadaabbassi.0012@gmail.com</a> avec le nom de l’entreprise, le téléphone et l’adresse.</li>
+      <li>Envoyez 15 $ par Interac à la même adresse. Dans le message : le nom de l’entreprise.</li>
+      <li>La page est en ligne sous 48 h après le texte et le virement. Chaque mois suivant, 15 $ la gardent en ligne.</li>
+    </ol>
+    <p class="fine">Les taux affichés sont ceux de Revenu Québec : TPS 5 % et TVQ 9,975 %, toutes deux calculées sur le prix avant taxes. Vérifiez vos numéros de taxes avant d’envoyer un devis.</p>
+  </section>
+
+  <script src="app.js"></script>
 </body>
 </html>
